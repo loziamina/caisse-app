@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Caisse — Épicerie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- BARRE DE NAVIGATION -->
+  <nav id="navbar">
+    <span id="app-title">🛒 Caisse Épicerie</span>
+    <div id="nav-links">
+      <button class="nav-btn active" data-page="caisse">🧾 Caisse</button>
+      <button class="nav-btn" data-page="catalogue">📦 Catalogue</button>
+      <button class="nav-btn" data-page="ventes">📊 Ventes</button>
+      <button class="nav-btn" data-page="parametres">⚙️ Paramètres</button>
+    </div>
+  </nav>
+
+  <!-- PAGE CAISSE -->
+  <section id="page-caisse" class="page active">
+    <div id="caisse-container">
+      <div id="caisse-catalogue">
+        <h2 id="titre-catalogue">Produits</h2>
+        <input id="search-caisse" type="text" placeholder="Rechercher un produit...">
+        <div id="grille-produits"></div>
+      </div>
+      <div id="caisse-ticket">
+        <h2 id="titre-ticket">Ticket en cours</h2>
+        <ul id="liste-ticket"></ul>
+        <div id="ticket-total">
+          <span id="label-remise">Remise</span>
+          <input id="input-remise" type="number" min="0" value="0" placeholder="0">
+          <span id="label-total">Total</span>
+          <span id="valeur-total">0.00 €</span>
+        </div>
+        <div id="ticket-paiement">
+          <select id="mode-paiement">
+            <option value="cash">💵 Cash</option>
+            <option value="carte">💳 Carte</option>
+            <option value="autre">Autre</option>
+          </select>
+          <button id="btn-valider-vente">✅ Valider la vente</button>
+          <button id="btn-annuler-ticket">🗑️ Annuler</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE CATALOGUE -->
+  <section id="page-catalogue" class="page">
+    <div id="catalogue-header">
+      <h2 id="titre-catalogue-page">Catalogue produits</h2>
+      <button id="btn-nouveau-produit">+ Ajouter un produit</button>
+    </div>
+    <div id="form-produit" class="cache">
+      <h3 id="titre-form-produit">Nouveau produit</h3>
+      <div id="form-codebarre">
+        <input id="input-codebarre" type="text" placeholder="Code-barres (scan ou saisie)">
+        <button id="btn-rechercher-codebarre">🔍 Rechercher</button>
+      </div>
+      <div id="form-champs">
+        <input id="input-nom" type="text" placeholder="Nom du produit *">
+        <input id="input-prix" type="number" min="0" step="0.01" placeholder="Prix (€) *">
+        <input id="input-quantite" type="number" min="0" step="1" placeholder="Quantité en stock">
+        <input id="input-marque" type="text" placeholder="Marque">
+        <input id="input-categorie" type="text" placeholder="Catégorie">
+        <select id="input-unite">
+          <option value="pièce">Pièce</option>
+          <option value="kg">Kg</option>
+          <option value="litre">Litre</option>
+          <option value="g">Gramme</option>
+        </select>
+        <textarea id="input-description" placeholder="Description"></textarea>
+      </div>
+      <div id="form-actions">
+        <button id="btn-sauvegarder-produit">💾 Sauvegarder</button>
+        <button id="btn-annuler-produit">Annuler</button>
+      </div>
+    </div>
+    <input id="search-catalogue" type="text" placeholder="Rechercher dans le catalogue...">
+    <table id="tableau-catalogue">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Marque</th>
+          <th>Prix</th>
+          <th>Stock</th>
+          <th>Catégorie</th>
+          <th>Source</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="corps-catalogue"></tbody>
+    </table>
+  </section>
+
+  <!-- PAGE VENTES -->
+  <section id="page-ventes" class="page">
+    <h2 id="titre-ventes">Historique des ventes</h2>
+    <div id="filtres-ventes">
+      <select id="filtre-periode">
+        <option value="jour">Aujourd'hui</option>
+        <option value="semaine">Cette semaine</option>
+        <option value="mois">Ce mois</option>
+        <option value="tout">Tout</option>
+      </select>
+      <span id="chiffre-affaires"></span>
+      <button id="btn-export-csv">📄 Export CSV</button>
+      <button id="btn-export-pdf">📑 Export PDF</button>
+    </div>
+    <table id="tableau-ventes">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Produits</th>
+          <th>Total</th>
+          <th>Paiement</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody id="corps-ventes"></tbody>
+    </table>
+  </section>
+
+  <!-- PAGE PARAMETRES -->
+  <section id="page-parametres" class="page">
+    <h2 id="titre-parametres">Paramètres</h2>
+    <div id="liste-parametres">
+      <div class="param-ligne">
+        <label id="label-langue">Langue</label>
+        <select id="select-langue">
+          <option value="fr">🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+        </select>
+      </div>
+      <div class="param-ligne">
+        <label id="label-theme">Thème</label>
+        <select id="select-theme">
+          <option value="clair">☀️ Clair</option>
+          <option value="sombre">🌙 Sombre</option>
+        </select>
+      </div>
+      <div class="param-ligne">
+        <label id="label-devise">Devise</label>
+        <select id="select-devise">
+          <option value="€">€ Euro</option>
+          <option value="$">$ Dollar</option>
+          <option value="MAD">MAD Dirham</option>
+        </select>
+      </div>
+      <button id="btn-sauvegarder-params">💾 Sauvegarder</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
